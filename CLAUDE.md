@@ -34,12 +34,16 @@ Ask before adding any other runtime dependency.
 - `npm run dev`: start the dev server
 - `npm run build`: type-check, then build
 - `npm run preview`: serve the production build
+- `npm run build:file`: build, then pack the app into `dist/weather-app.html`, which opens without a server
 - `npm run lint`: run Oxlint
 - `npm test`: run all tests once (`vitest run`)
 - `npm run test:watch`: run tests in watch mode
 - `npm run test:coverage`: run tests with coverage; fails below 90%
 
 Before calling a task done, run `npm run lint`, `npm test`, and `npm run build`.
+
+After every change to the app, give the user a running copy to try without being asked: run
+`npm run build:file`, open the result in a browser to check it, and send them the file.
 
 ## Structure
 
