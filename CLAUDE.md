@@ -34,6 +34,7 @@ Ask before adding any other runtime dependency.
 - `npm run dev`: start the dev server
 - `npm run build`: type-check, then build
 - `npm run preview`: serve the production build
+- `npm run build:file`: build, then pack the app into `dist/weather-app.html`, which opens without a server
 - `npm run lint`: run Oxlint
 - `npm test`: run all tests once (`vitest run`)
 - `npm run test:watch`: run tests in watch mode
@@ -115,6 +116,8 @@ Rules that are easy to get wrong:
 ## Working agreement
 
 - Build one step at a time, and stop for review after each.
+- After every change to the app, give the user a running copy to try without being asked: run
+  `npm run build:file`, open the result in a browser to check it, and send them the file.
 - Ask when a requirement is unclear instead of guessing at product behaviour.
 - This repository is public. Never commit keys, `.env` files, or personal data.
 
