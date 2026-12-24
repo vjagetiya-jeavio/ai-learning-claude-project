@@ -110,8 +110,16 @@ Rules that are easy to get wrong:
 
 - Build one step at a time, and stop for review after each.
 - Ask when a requirement is unclear instead of guessing at product behaviour.
-- Use a branch and a pull request for each step. Keep each one small.
 - This repository is public. Never commit keys, `.env` files, or personal data.
+
+## Branches and pull requests
+
+- `main` is the stable branch. `develop` branches from `main` and collects finished features.
+- Start each new feature from the latest `develop`, on a branch named
+  `feature/<feature-name>` in lowercase with hyphens, such as `feature/city-search`.
+- Push the feature branch and open its pull request into `develop`, never into `main`.
+- Never commit or push directly to `main` or `develop`.
+- Keep each pull request to one feature.
 
 ## Build order
 
