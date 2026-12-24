@@ -114,7 +114,7 @@ Rules that are easy to get wrong:
 
 ## Working agreement
 
-- Build one step at a time, and stop for review after each.
+- Build one step at a time. Changes that need a review label wait for the reviewer.
 - Ask when a requirement is unclear instead of guessing at product behaviour.
 - This repository is public. Never commit keys, `.env` files, or personal data.
 
@@ -134,6 +134,23 @@ Rules that are easy to get wrong:
 - Push the feature branch and open its pull request into `develop`, never into `main`.
 - Never commit or push directly to `main` or `develop`.
 - Keep each pull request to one feature.
+
+### Auto-merge and review labels
+
+`.github/workflows/pull-request.yml` merges a pull request into `develop` by itself once
+lint, tests, and build pass. Some changes also wait until a reviewer adds a label:
+
+| Label | Needed when the pull request |
+| --- | --- |
+| `ui` | changes what people see: components, styles, `index.html`, `public/`, or the theme, vibe, and weather label files in `src/lib/` |
+| `external-api` | adds a network call or an external URL to app code |
+| `restructure` | moves or deletes 5 or more app files, changes 20 or more, adds a folder under `src/`, or edits these merge rules |
+
+- The label is the reviewer's sign-off. Claude must never add one, even to unblock its own
+  pull request. Say in the pull request which labels it needs and why.
+- Open a pull request as a draft if it should not merge yet.
+- Pull requests that change `.github/workflows/` are always merged by hand.
+- The rules live in `scripts/guardrails.mjs`. Change its tests and this table with it.
 
 ## Build order
 
