@@ -42,6 +42,9 @@ Ask before adding any other runtime dependency.
 
 Before calling a task done, run `npm run lint`, `npm test`, and `npm run build`.
 
+After every change to the app, give the user a running copy to try without being asked: run
+`npm run build:file`, open the result in a browser to check it, and send them the file.
+
 ## Structure
 
 ```
@@ -116,8 +119,6 @@ Rules that are easy to get wrong:
 ## Working agreement
 
 - Build one step at a time, and stop for review after each.
-- After every change to the app, give the user a running copy to try without being asked: run
-  `npm run build:file`, open the result in a browser to check it, and send them the file.
 - Ask when a requirement is unclear instead of guessing at product behaviour.
 - This repository is public. Never commit keys, `.env` files, or personal data.
 
