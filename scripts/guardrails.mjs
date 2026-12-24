@@ -13,6 +13,8 @@ export const CHANGED_FILES_LIMIT = 20
 const TEST_FILE = /\.test\.[jt]sx?$|^src\/test\//
 const UI_FILE = /^(src\/.*\.(css|tsx)|index\.html|public\/.*|src\/lib\/(theme|vibes|weatherCodes)\.ts)$/
 const CODE_FILE = /^(src\/.*\.(ts|tsx|js|jsx|css)|index\.html|public\/.*\.(js|css|html))$/
+/** CLAUDE.md files, skills, and everything else under .claude/, in any folder. */
+const CLAUDE_FILE = /(^|\/)(claude(\.local)?\.md|skill\.md|\.claude\/.*|skills\/.*)$/i
 const GUARDRAIL_FILE = /^(\.github\/|scripts\/guardrails)/
 
 const COMMENT_LINE = /^\s*(\/\/|\/?\*|<!--)/
@@ -62,10 +64,15 @@ function restructureReasons(files, existingFolders) {
  */
 export function requiredLabels(files, existingFolders) {
   const isUi = (path = '') => UI_FILE.test(path) && !TEST_FILE.test(path)
+  const isClaude = (path = '') => CLAUDE_FILE.test(path) && !path.startsWith('src/')
   return [
     { label: 'ui', reasons: files.filter((f) => isUi(f.path) || isUi(f.oldPath)).map((f) => f.path) },
     { label: 'external-api', reasons: files.filter(callsExternalApi).map((f) => f.path) },
     { label: 'restructure', reasons: restructureReasons(files, existingFolders) },
+    {
+      label: 'claude-config',
+      reasons: files.filter((f) => isClaude(f.path) || isClaude(f.oldPath)).map((f) => f.path),
+    },
   ].filter(({ reasons }) => reasons.length > 0)
 }
 

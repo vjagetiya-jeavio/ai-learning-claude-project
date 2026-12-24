@@ -71,6 +71,15 @@ describe('requiredLabels', () => {
     expect(labelsFor(...changed.slice(1))).toEqual([])
   })
 
+  it.each(['CLAUDE.md', 'docs/CLAUDE.md', '.claude/skills/deploy/SKILL.md', '.claude/settings.json', 'skills/deploy/run.sh'])(
+    'asks for claude-config when %s changes',
+    (path) => expect(labelsFor(file(path, 'x'))).toEqual(['claude-config']),
+  )
+
+  it('asks for claude-config when a skill is deleted', () => {
+    expect(labelsFor({ status: 'D', path: '.claude/skills/deploy/SKILL.md', addedLines: [] })).toEqual(['claude-config'])
+  })
+
   it.each(['src/store/state.ts', '.github/workflows/pull-request.yml', 'scripts/guardrails.mjs'])(
     'asks for restructure when %s changes',
     (path) => expect(labelsFor(file(path, 'x'))).toEqual(['restructure']),

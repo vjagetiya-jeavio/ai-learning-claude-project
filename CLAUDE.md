@@ -145,6 +145,7 @@ lint, tests, and build pass. Some changes also wait until a reviewer adds a labe
 | `ui` | changes what people see: components, styles, `index.html`, `public/`, or the theme, vibe, and weather label files in `src/lib/` |
 | `external-api` | adds a network call or an external URL to app code |
 | `restructure` | moves or deletes 5 or more app files, changes 20 or more, adds a folder under `src/`, or edits these merge rules |
+| `claude-config` | changes a `CLAUDE.md`, a skill, or anything under `.claude/` |
 
 - The label is the reviewer's sign-off. Claude must never add one, even to unblock its own
   pull request. Say in the pull request which labels it needs and why.
