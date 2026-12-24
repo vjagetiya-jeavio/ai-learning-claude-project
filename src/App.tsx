@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { ApiError } from './api/client.ts'
 import styles from './App.module.css'
 import { CitySearch } from './components/CitySearch.tsx'
 import { CurrentConditions } from './components/CurrentConditions.tsx'
@@ -22,7 +23,7 @@ const STARTER_CITIES: Location[] = [
 export function App() {
   const [location, setLocation] = useState<Location | null>(null)
   const [units, setUnits] = useUnits()
-  const { data: forecast, isError, isFetching, refetch } = useForecast(location, units)
+  const { data: forecast, error, isError, isFetching, refetch } = useForecast(location, units)
   const geolocation = useGeolocation(setLocation)
 
   function selectCity(city: Location) {
@@ -72,7 +73,11 @@ export function App() {
           {location && isError && !isFetching && (
             <div className={styles.message} role="alert">
               <h2>The forecast didn’t load</h2>
-              <p>Check your connection, then try again.</p>
+              <p>
+                {error instanceof ApiError && error.status === 429
+                  ? 'The free weather service has hit its request limit. Try again later.'
+                  : 'Check your connection, then try again.'}
+              </p>
               <button type="button" onClick={() => void refetch()}>
                 Try again
               </button>

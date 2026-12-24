@@ -141,6 +141,17 @@ describe('forecast', () => {
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
 
+  test('explains when the weather service has hit its request limit', async () => {
+    server.use(
+      http.get(FORECAST_URL, () =>
+        HttpResponse.json({ error: true, reason: 'Daily API request limit exceeded.' }, { status: 429 }),
+      ),
+    )
+    const { user } = renderApp()
+    await user.click(screen.getByRole('button', { name: 'London' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent(/request limit/i)
+  })
+
   test('never shows the old city’s weather under a new city', async () => {
     const { user } = renderApp()
     await user.click(screen.getByRole('button', { name: 'Tokyo' }))
