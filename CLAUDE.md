@@ -115,8 +115,16 @@ Rules that are easy to get wrong:
 ## Branches and pull requests
 
 - `main` is the stable branch. `develop` branches from `main` and collects finished features.
-- Start each new feature from the latest `develop`, on a branch named
-  `feature/<feature-name>` in lowercase with hyphens, such as `feature/city-search`.
+- Always pull the latest `develop` before creating a feature branch, then branch from it:
+
+  ```
+  git switch develop
+  git pull --ff-only origin develop
+  git switch -c feature/<feature-name>
+  ```
+
+  If the pull fails, stop and fix that first. Never branch from an outdated `develop`.
+- Name the branch in lowercase with hyphens, such as `feature/city-search`.
 - Push the feature branch and open its pull request into `develop`, never into `main`.
 - Never commit or push directly to `main` or `develop`.
 - Keep each pull request to one feature.
