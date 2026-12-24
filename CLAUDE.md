@@ -3,8 +3,8 @@
 A web app that shows current weather and forecasts for any city. It runs entirely
 in the browser: there is no backend, no database, and no API key.
 
-**Status:** not scaffolded yet. Follow "Build order", and update this file
-whenever a command, folder, or decision below changes.
+**Status:** step 1 of "Build order" is done. Update this file whenever a step is
+finished or a command, folder, or decision below changes.
 
 ## Version 1 scope
 
@@ -28,8 +28,6 @@ Out of scope until asked for: accounts, saved cities, charts, maps, alerts, push
 Ask before adding any other runtime dependency.
 
 ## Commands
-
-The first four come from the Vite template. Add the last two scripts during scaffolding.
 
 - `npm run dev`: start the dev server
 - `npm run build`: type-check, then build
@@ -102,6 +100,7 @@ Rules that are easy to get wrong:
 ## Testing
 
 - Tests never call the real API. Use MSW with fixtures in `src/test/`.
+  MSW 3 renamed `onUnhandledRequest` to `onUnhandledFrame`; older examples no longer type-check.
 - Always cover: weather code mapping, time formatting for a city in another timezone,
   the 24-hour slice late in the evening, no search results, API failure, and denied location.
 - Test what the user sees, using roles and labels rather than class names.
