@@ -1,0 +1,156 @@
+:root {
+  --space-xs: 0.25rem;
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 1.5rem;
+  --space-xl: 2.5rem;
+  --radius: 1.75rem;
+
+  font-family: ui-rounded, 'Arial Rounded MT Bold', system-ui, sans-serif;
+  line-height: 1.4;
+}
+
+/* The page takes its colours from the weather. See src/lib/theme.ts. */
+[data-theme] {
+  --background: #ff7a59;
+  --text: #21100b;
+  --card: #ffa48c;
+  --pop: #fff27a;
+  --pop-text: #21100b;
+}
+
+[data-theme='clear'] {
+  --background: #ffc933;
+  --text: #231a00;
+  --card: #ffdf80;
+  --pop: #e0312f;
+  --pop-text: #ffffff;
+}
+
+[data-theme='night'] {
+  --background: #10163a;
+  --text: #f2f4ff;
+  --card: #1f2857;
+  --pop: #ffd84d;
+  --pop-text: #10163a;
+}
+
+[data-theme='cloudy'] {
+  --background: #a9c1d9;
+  --text: #0f1c2b;
+  --card: #c9d9e8;
+  --pop: #1d3fd1;
+  --pop-text: #ffffff;
+}
+
+[data-theme='fog'] {
+  --background: #c8c9c0;
+  --text: #20221c;
+  --card: #dddfd6;
+  --pop: #3f5a36;
+  --pop-text: #ffffff;
+}
+
+[data-theme='rain'] {
+  --background: #1746b8;
+  --text: #ffffff;
+  --card: #0f3490;
+  --pop: #8df0d2;
+  --pop-text: #06251c;
+}
+
+[data-theme='snow'] {
+  --background: #d8f0fb;
+  --text: #0d2733;
+  --card: #f3fbff;
+  --pop: #d6246e;
+  --pop-text: #ffffff;
+}
+
+[data-theme='storm'] {
+  --background: #2c2f38;
+  --text: #f6f6f2;
+  --card: #41454f;
+  --pop: #f4ff52;
+  --pop-text: #1c1e24;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input {
+  min-height: 2.75rem;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  padding: 0 var(--space-m);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: var(--text);
+  color: var(--background);
+}
+
+button:disabled {
+  cursor: progress;
+  border-style: dashed;
+}
+
+:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

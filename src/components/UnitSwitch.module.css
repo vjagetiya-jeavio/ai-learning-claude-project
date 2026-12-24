@@ -1,0 +1,9 @@
+.switch {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.switch button[aria-pressed='true'] {
+  background: var(--text);
+  color: var(--background);
+}
