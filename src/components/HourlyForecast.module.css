@@ -1,0 +1,53 @@
+.hourly {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-m);
+  border-radius: var(--radius);
+  padding: var(--space-l) 0;
+  background: var(--card);
+}
+
+.hourly h2 {
+  padding: 0 var(--space-l);
+}
+
+.scroller {
+  overflow-x: auto;
+  padding: 0 var(--space-l) var(--space-s);
+}
+
+.scroller:focus-visible {
+  outline-offset: -3px;
+}
+
+.scroller ol {
+  display: flex;
+  gap: var(--space-m);
+  width: max-content;
+}
+
+.scroller li {
+  display: grid;
+  grid-template-rows: auto auto auto 1fr auto;
+  justify-items: center;
+  gap: var(--space-xs);
+  width: 6.5rem;
+  text-align: center;
+}
+
+.scroller strong {
+  font-size: 1.5rem;
+}
+
+.time {
+  font-weight: 700;
+}
+
+.icon {
+  font-size: 2rem;
+}
+
+.condition,
+.rain {
+  font-size: 0.875rem;
+}

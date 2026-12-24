@@ -1,0 +1,49 @@
+.search {
+  position: relative;
+}
+
+.label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.input {
+  width: 100%;
+  background: var(--card);
+}
+
+.input::placeholder {
+  color: inherit;
+  opacity: 0.8;
+}
+
+.list {
+  position: absolute;
+  z-index: 1;
+  top: 3.25rem;
+  right: 0;
+  left: 0;
+  border: 2px solid var(--text);
+  border-radius: var(--radius);
+  padding: var(--space-s);
+  background: var(--card);
+}
+
+.option {
+  border-radius: 1.25rem;
+  padding: var(--space-s) var(--space-m);
+  cursor: pointer;
+}
+
+.option:hover,
+.option[aria-selected='true'] {
+  background: var(--text);
+  color: var(--background);
+}
+
+.status:not(:empty) {
+  padding: var(--space-s) var(--space-m);
+}
