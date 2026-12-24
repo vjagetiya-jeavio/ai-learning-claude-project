@@ -3,7 +3,7 @@
 A web app that shows current weather and forecasts for any city. It runs entirely
 in the browser: there is no backend, no database, and no API key.
 
-**Status:** step 1 of "Build order" is done. Update this file whenever a step is
+**Status:** steps 1 to 6 of "Build order" are done. Update this file whenever a step is
 finished or a command, folder, or decision below changes.
 
 ## Version 1 scope
@@ -14,6 +14,8 @@ finished or a command, folder, or decision below changes.
 - Next 24 hours, hour by hour: temperature, condition, chance of rain
 - 7-day forecast: high, low, condition, chance of rain, sunrise and sunset
 - °C / °F switch, remembered in `localStorage`
+- Gen Z style extras: a vibe line, a "Fit check" (what to wear), W / Mid / L day ratings,
+  page colours that follow the weather, and a "Share the vibe" button
 
 Out of scope until asked for: accounts, saved cities, charts, maps, alerts, push notifications.
 
@@ -35,6 +37,7 @@ Ask before adding any other runtime dependency.
 - `npm run lint`: run Oxlint
 - `npm test`: run all tests once (`vitest run`)
 - `npm run test:watch`: run tests in watch mode
+- `npm run test:coverage`: run tests with coverage; fails below 90%
 
 Before calling a task done, run `npm run lint`, `npm test`, and `npm run build`.
 
@@ -45,7 +48,7 @@ src/
   api/         Open-Meteo calls, Zod schemas, mapping to app types
   components/  UI components, each with its CSS Module and test
   hooks/       useForecast, useCitySearch, useGeolocation, useUnits
-  lib/         pure helpers: weather codes, units, date formatting
+  lib/         pure helpers: weather codes, themes, vibes, units, times
   types/       app types such as Location and Forecast
   test/        test setup, MSW handlers, API fixtures
 ```
@@ -84,6 +87,10 @@ Rules that are easy to get wrong:
 
 ## UI and accessibility
 
+- Voice: playful Gen Z slang for vibe lines, labels, and nudges. Weather facts, errors, and
+  safety advice stay plain. Storms and extreme temperatures get advice before the joke.
+- Page colours come from the `data-theme` blocks in `src/index.css`, chosen by `src/lib/theme.ts`.
+  Keep text contrast at 4.5:1 or better in every theme.
 - Design for a 360 px wide phone first, then widen.
 - Every data view handles four states: loading, error with a retry button, empty, and loaded.
 - If location access is denied or fails, explain it and keep city search usable.

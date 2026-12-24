@@ -1,0 +1,14 @@
+.fit {
+  display: grid;
+  align-content: start;
+  gap: var(--space-s);
+  border-radius: var(--radius);
+  padding: var(--space-l);
+  background: var(--card);
+}
+
+.fit li {
+  padding: var(--space-xs) 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}

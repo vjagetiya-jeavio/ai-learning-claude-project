@@ -1,14 +1,91 @@
 .page {
+  min-height: 100svh;
+  background: var(--background);
+  color: var(--text);
+}
+
+.content {
   display: flex;
   flex-direction: column;
-  gap: var(--space-m);
-  max-width: 60rem;
+  gap: var(--space-l);
+  max-width: 64rem;
   min-height: 100svh;
   margin: 0 auto;
   padding: var(--space-m);
 }
 
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+}
+
+.header h1 {
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+
+.controls {
+  display: grid;
+  gap: var(--space-s);
+}
+
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-m);
+}
+
+.welcome {
+  display: grid;
+  gap: var(--space-m);
+  padding: var(--space-xl) 0;
+}
+
+.welcome h2 {
+  max-width: 10ch;
+  font-size: clamp(3rem, 15vw, 7rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+
+.welcome ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+}
+
+.message {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-m);
+  padding: var(--space-xl) 0;
+  font-size: 1.25rem;
+}
+
 .footer {
   margin-top: auto;
   font-size: 0.875rem;
+}
+
+@media (min-width: 48rem) {
+  .content {
+    padding: var(--space-l);
+  }
+
+  .controls {
+    grid-template-columns: 1fr auto;
+    align-items: start;
+  }
+
+  .main:has(> :nth-child(4)) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .main > :nth-child(n + 3) {
+    grid-column: 1 / -1;
+  }
 }
